@@ -1,265 +1,191 @@
 # 🏡 WanderLust
 
-A full-stack **Airbnb-inspired vacation rental web application** built with **Node.js, Express.js, MongoDB, EJS, Passport.js, Cloudinary, and Mapbox**.
+A full-stack **Airbnb-inspired vacation rental platform** built with **Node.js, Express.js, MongoDB, EJS, Passport.js, Cloudinary, and Mapbox**.
 
-WanderLust allows users to explore accommodation listings, create their own listings, leave reviews, manage accounts, and book stays through a clean Airbnb-inspired interface.
+Users can explore listings, create and manage their own, leave reviews, book stays with automatic price calculation, and reset forgotten passwords by email.
+
+🚀 Built for learning, practice, and portfolio purposes.
 
 ## 🌐 Live Demo
 
-**Live Website:**
-https://wanderlust-tphz.onrender.com
+**[Open WanderLust Live](https://wanderlust-tphz.onrender.com)**
 
-## 📸 Features
+> ⏳ The app is hosted on Render's free tier, so the first load can take 30–60 seconds while the server wakes up.
 
-* 🏠 Browse available property listings
-* 🔍 Search and explore listings
-* 🏷️ Filter listings by categories
-* ➕ Create new listings
-* ✏️ Edit existing listings
-* 🗑️ Delete listings
-* 🖼️ Upload listing images using Cloudinary
-* 📍 Display listing locations using Mapbox
-* ⭐ Add and delete reviews
-* 👤 User registration and login
-* 🔐 Secure authentication using Passport.js
-* 🔑 Forgot-password and password-reset functionality
-* 📧 Password reset emails using Nodemailer and Gmail
-* 📅 Booking system with check-in and check-out dates
-* 💰 Automatic booking price calculation
-* 🔒 Session management using MongoDB
-* ⚡ Flash messages for success and error notifications
-* 📱 Responsive Airbnb-inspired UI
+## 📸 Screenshots
 
-## 🛠️ Technologies Used
+<!-- Replace these with real screenshots saved in /public/screenshots/ -->
 
-### Frontend
+| Home / Listings | Listing Details + Map |
+| --- | --- |
+| ![Home](public/screenshots/home.png) | ![Listing](public/screenshots/listing.png) |
 
-* HTML5
-* CSS3
-* JavaScript
-* EJS
-* EJS-Mate
-* Bootstrap
+| Booking | Mobile View |
+| --- | --- |
+| ![Booking](public/screenshots/booking.png) | ![Mobile](public/screenshots/mobile.png) |
 
-### Backend
+## ✨ Features
 
-* Node.js
-* Express.js
-* MongoDB
-* Mongoose
+### 🏠 Listings
+- Browse, search, and filter listings by category
+- Create, edit, and delete your own listings
+- Image upload with Cloudinary
+- Interactive location map with Mapbox
 
-### Authentication
+### ⭐ Reviews
+- Add reviews with a rating and comment
+- Delete your own reviews
 
-* Passport.js
-* Passport Local
-* Passport Local Mongoose
-* Express Session
-* Connect Mongo
+### 📅 Bookings
+- Choose check-in and check-out dates
+- Total price calculated automatically from the nightly price
+- Bookings linked to both the user and the listing
 
-### Services & APIs
+### 🔐 Authentication & Security
+- Registration and login with Passport.js
+- Forgot-password and password-reset flow via Nodemailer (Gmail App Password)
+- Sessions stored in MongoDB
+- Authentication and authorization middleware (only owners can edit or delete their content)
+- Hashed passwords, HTTP-only cookies, and secrets kept in environment variables
 
-* Cloudinary — Image storage
-* Mapbox — Maps and location data
-* Nodemailer — Password reset emails
+### 📱 Experience
+- Flash messages for success and error feedback
+- Responsive Airbnb-inspired UI
 
-### Deployment
+## 🛠️ Tech Stack
 
-* Git
-* GitHub
-* Render
+| Layer | Technology |
+| --- | --- |
+| Frontend | HTML5, CSS3, JavaScript, EJS, EJS-Mate, Bootstrap |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | Passport.js, Passport Local, Passport Local Mongoose, Express Session, Connect Mongo |
+| Services | Cloudinary (images), Mapbox (maps), Nodemailer (emails) |
+| Deployment | Render, Git, GitHub |
 
-## 📂 Project Structure
+## 🏗️ Project Structure
 
 ```text
 WanderLust/
-│
-├── controllers/
-│   ├── bookings.js
-│   ├── listings.js
-│   ├── reviews.js
-│   └── user.js
-│
-├── models/
-│   ├── booking.js
-│   ├── listing.js
-│   ├── review.js
-│   └── user.js
-│
-├── routes/
-│   ├── booking.js
-│   ├── listing.js
-│   ├── review.js
-│   └── user.js
-│
-├── views/
-│   ├── layouts/
-│   ├── listings/
-│   ├── users/
-│   ├── bookings/
-│   └── pages/
-│
-├── public/
-│   ├── css/
-│   └── js/
-│
-├── init/
-│   └── data.js
-│
-├── utils/
-│   └── ExpressError.js
-│
-├── app.js
-├── middleware.js
-├── schema.js
-├── cloudConfig.js
-├── package.json
-└── README.md
+├── controllers/     # bookings.js, listings.js, reviews.js, user.js
+├── models/          # booking.js, listing.js, review.js, user.js
+├── routes/          # booking.js, listing.js, review.js, user.js
+├── views/           # layouts, listings, users, bookings, pages (EJS)
+├── public/          # css, js
+├── init/            # data.js (seed data)
+├── utils/           # ExpressError.js
+├── app.js           # App entry point
+├── middleware.js    # Auth and validation middleware
+├── schema.js        # Request validation schemas
+├── cloudConfig.js   # Cloudinary configuration
+└── package.json
 ```
 
-## 🔐 Environment Variables
+The project follows the **MVC pattern**: models define the data, controllers hold the logic, routes map URLs to controllers, and EJS views render the pages.
 
-Create a `.env` file in the root directory and add the required environment variables:
+## 🔄 Application Flow
 
-**Never upload your `.env` file to GitHub.**
+```text
+Sign up / Log in
+       │
+       ▼
+Browse listings ──► Open a listing (details, map, reviews)
+       │                    │
+       ▼                    ├──► Add / delete review
+Create listing              └──► Book stay (dates → total price)
+(image → Cloudinary,
+ location → Mapbox)
+```
 
-## 🚀 Installation
+## 🚀 Getting Started
 
-Clone the repository:
-Move into the project directory:
-Install dependencies:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Aabi-dev10/WanderLust.git
+cd WanderLust
+```
+
+### 2. Install dependencies
+
 ```bash
 npm install
 ```
-Create your `.env` file and configure the required environment variables.
 
-Start the application:
+### 3. Set up environment variables
+
+Create a `.env` file in the root folder:
+
+```env
+ATLASDB_URL=your_mongodb_connection_string
+SECRET=your_session_secret
+CLOUD_NAME=your_cloudinary_cloud_name
+CLOUD_API_KEY=your_cloudinary_api_key
+CLOUD_API_SECRET=your_cloudinary_api_secret
+MAP_TOKEN=your_mapbox_access_token
+EMAIL_USER=your_gmail_address
+EMAIL_PASS=your_gmail_app_password
+```
+
+⚠️ **Never upload your `.env` file to GitHub.**
+
+### 4. (Optional) Seed sample data
+
+```bash
+node init/index.js
+```
+
+### 5. Start the app
 
 ```bash
 node app.js
 ```
 
-The application will run at:
+Open **http://localhost:8080** in your browser.
 
-```text
-http://localhost:8080
-```
+## 🗺️ How Maps Work
 
-## 👤 Authentication
+Each listing stores its location as GeoJSON, which Mapbox uses to place a marker on the listing page:
 
-WanderLust uses Passport.js for local authentication.
-
-Users can:
-
-1. Create an account
-2. Log in
-3. Create listings
-4. Edit their listings
-5. Delete their listings
-6. Add reviews
-7. Delete their reviews
-8. Make bookings
-9. Reset forgotten passwords
-
-Password reset emails are sent through Nodemailer using a Gmail App Password.
-
-## 🖼️ Image Uploads
-
-Listing images are uploaded to **Cloudinary** instead of being stored directly inside the project.
-
-This keeps the application lightweight and allows images to be served through Cloudinary's CDN.
-
-## 🗺️ Maps
-
-WanderLust uses **Mapbox** to display listing locations.
-
-Each listing stores geographic information using GeoJSON:
-
-```text
+```js
 {
   type: "Point",
   coordinates: [longitude, latitude]
 }
 ```
 
-The location is displayed on the listing details page using an interactive Mapbox map.
+## 🎯 Project Goals
 
-## ⭐ Reviews
+This project was built to gain practical experience with RESTful routing, MVC architecture, authentication and authorization, CRUD operations, database relationships, image uploading, third-party API integration, session management, email functionality, booking logic, Git and GitHub, and cloud deployment.
 
-Authenticated users can leave reviews on listings.
+## 📚 What I Learned
 
-Each review contains:
+- Structuring a Node/Express app with MVC and RESTful routes
+- Implementing authentication, sessions, and route protection with Passport.js
+- Designing MongoDB relationships between users, listings, reviews, and bookings
+- Integrating Cloudinary, Mapbox, and Nodemailer
+- Building a password-reset flow with email
+- Calculating booking prices from date ranges
+- Deploying a full-stack app to Render
 
-* Rating
-* Comment
-* User information
+## 🔮 Future Improvements
 
-Users can also delete their own reviews.
+- Rate limiting on login and password-reset routes
+- Payment integration for bookings
+- Prevent overlapping bookings for the same dates
+- Rebuild the frontend in React with a TypeScript REST API
 
-## 📅 Booking System
+## ⚠️ Disclaimer
 
-Users can select:
-
-* Check-in date
-* Check-out date
-
-The application calculates the total booking price based on the listing price and number of nights.
-
-Bookings are associated with both the user and the selected listing.
-
-## ☁️ Deployment
-
-The application is deployed using **Render**.
-
-Production URL:
-
-```text
-https://wanderlust-tphz.onrender.com
-```
-
-GitHub repository:
-
-```text
-https://github.com/Aabi-dev10/WanderLust
-```
-
-## 🔒 Security
-
-Sensitive credentials are stored in environment variables rather than inside the source code.
-
-The project uses:
-
-* Environment variables
-* Secure sessions
-* MongoDB session storage
-* Passport authentication
-* Password hashing
-* HTTP-only cookies
-* Authentication and authorization middleware
-
-## 🎯 Project Goal
-
-The goal of WanderLust was to build a complete full-stack web application inspired by modern vacation rental platforms while learning and applying:
-
-* RESTful routing
-* MVC architecture
-* Authentication
-* Authorization
-* CRUD operations
-* Database relationships
-* Image uploading
-* API integration
-* Session management
-* Email functionality
-* Booking systems
-* Git and GitHub
-* Cloud deployment
+This is an educational project inspired by Airbnb. It is not affiliated with, sponsored by, or officially connected to Airbnb. It is intended for educational and portfolio purposes only.
 
 ## 👨‍💻 Author
 
-**Aabi-dev10**
+**Areeba Ashfaq** — GitHub: [@Aabi-dev10](https://github.com/Aabi-dev10)
 
-Built as a full-stack web development project while learning modern backend and web application development.
+## 🚀 Project Links
 
-## 📄 License
+- **Live Demo:** https://wanderlust-tphz.onrender.com
+- **Source Code:** https://github.com/Aabi-dev10/WanderLust
 
-This project is created for educational and portfolio purposes.
+Built with ❤️ using Node.js, Express, MongoDB, EJS, Passport.js, Cloudinary & Mapbox
