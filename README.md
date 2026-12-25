@@ -8,21 +8,9 @@ Users can explore listings, create and manage their own, leave reviews, book sta
 
 ## 🌐 Live Demo
 
-**[Open WanderLust Live](https://wanderlust-tphz.onrender.com)**
+**[Open WanderLust Live](https://wanderlust-1-gyxj.onrender.com)**
 
 > ⏳ The app is hosted on Render's free tier, so the first load can take 30–60 seconds while the server wakes up.
-
-## 📸 Screenshots
-
-<!-- Replace these with real screenshots saved in /public/screenshots/ -->
-
-| Home / Listings | Listing Details + Map |
-| --- | --- |
-| ![Home](public/screenshots/home.png) | ![Listing](public/screenshots/listing.png) |
-
-| Booking | Mobile View |
-| --- | --- |
-| ![Booking](public/screenshots/booking.png) | ![Mobile](public/screenshots/mobile.png) |
 
 ## ✨ Features
 
@@ -61,7 +49,7 @@ Users can explore listings, create and manage their own, leave reviews, book sta
 | Database | MongoDB, Mongoose |
 | Authentication | Passport.js, Passport Local, Passport Local Mongoose, Express Session, Connect Mongo |
 | Services | Cloudinary (images), Mapbox (maps), Nodemailer (emails) |
-| Deployment | Render, Git, GitHub |
+| Deployment | Docker, Render, Git, GitHub |
 
 ## 🏗️ Project Structure
 
@@ -73,11 +61,13 @@ WanderLust/
 ├── views/           # layouts, listings, users, bookings, pages (EJS)
 ├── public/          # css, js
 ├── init/            # data.js (seed data)
-├── utils/           # ExpressError.js
+├── utils/           # wrapAsync.js
 ├── app.js           # App entry point
 ├── middleware.js    # Auth and validation middleware
 ├── schema.js        # Request validation schemas
 ├── cloudConfig.js   # Cloudinary configuration
+├── expressErrors.js # Custom error class
+├── Dockerfile       # Container build instructions
 └── package.json
 ```
 
@@ -143,6 +133,17 @@ node app.js
 
 Open **http://localhost:8080** in your browser.
 
+### Run with Docker (alternative to steps 2 and 5)
+
+After creating your `.env` file (write values without quotes), run:
+
+```bash
+docker build -t wanderlust .
+docker run -p 8080:8080 --env-file .env wanderlust
+```
+
+Then open **http://localhost:8080**.
+
 ## 🗺️ How Maps Work
 
 Each listing stores its location as GeoJSON, which Mapbox uses to place a marker on the listing page:
@@ -166,6 +167,7 @@ This project was built to gain practical experience with RESTful routing, MVC ar
 - Integrating Cloudinary, Mapbox, and Nodemailer
 - Building a password-reset flow with email
 - Calculating booking prices from date ranges
+- Containerizing the app with Docker
 - Deploying a full-stack app to Render
 
 ## 🔮 Future Improvements
@@ -185,7 +187,7 @@ This is an educational project inspired by Airbnb. It is not affiliated with, sp
 
 ## 🚀 Project Links
 
-- **Live Demo:** https://wanderlust-tphz.onrender.com
+- **Live Demo:** https://wanderlust-1-gyxj.onrender.com
 - **Source Code:** https://github.com/Aabi-dev10/WanderLust
 
 Built with ❤️ using Node.js, Express, MongoDB, EJS, Passport.js, Cloudinary & Mapbox
